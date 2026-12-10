@@ -1,0 +1,355 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Career Simulation & Intelligence Platform</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Навигация -->
+    <nav class="topbar">
+        <div class="logo">CareerSim <span>Platform</span></div>
+        <div class="nav-links">
+            <a href="#" class="active" onclick="showSection('start')">Career Start (14-19)</a>
+            <a href="#" onclick="showSection('restart')">Career Restart (21+)</a>
+            <a href="#" onclick="showSection('trust')">Доверие и приватность</a>
+        </div>
+    </nav>
+
+    <main class="container">
+        <!-- Экран 1: Лендинг / Выбор -->
+        <section id="landing" class="screen active">
+            <h1 class="hero-title">Проживи несколько жизней.<br>Потом выбери лучшую для себя.</h1>
+            <p class="hero-subtitle">Интерактивная платформа профессионального самоопределения. Моделируем альтернативные траектории — вы осмысляете последствия и решаете сами.</p>
+            
+            <div class="cards-grid">
+                <div class="card" onclick="startGame()">
+                    <h2>CAREER START</h2>
+                    <span class="age-badge">14–19 лет</span>
+                    <p>«Какую взрослую жизнь я хочу построить?»</p>
+                    <button class="btn btn-primary">Открыть демо-жизнь</button>
+                </div>
+                <div class="card" onclick="showSection('restart')">
+                    <h2>CAREER RESTART</h2>
+                    <span class="age-badge">21+</span>
+                    <p>«Какую новую профессиональную жизнь я могу построить, используя свой опыт?»</p>
+                    <button class="btn btn-primary">Открыть демо-жизнь</button>
+                </div>
+            </div>
+            
+            <div class="trust-bar">
+                <span>✓ Не обещаем идеальную профессию</span>
+                <span>✓ Не гарантируем трудоустройство</span>
+                <span>✓ Не решаем за человека</span>
+            </div>
+        </section>
+
+        <!-- Экран 2: CUK-SIM (Симулятор) -->
+        <section id="start" class="screen">
+            <div class="header-actions">
+                <button class="btn btn-outline" onclick="showSection('landing')">← На главную</button>
+                <button class="btn btn-outline" onclick="showSection('portfolio')">Мое портфолио жизней →</button>
+            </div>
+            
+            <div class="simulator-layout">
+                <div class="sim-sidebar">
+                    <div class="life-info">
+                        <h3>Жизнь: CUKIER NIK</h3>
+                        <p id="episode-indicator">Эпизод 1/3</p>
+                    </div>
+                    <div class="game-score-box">
+                        <span>🎮 Game Score: <span id="game-score">0</span></span>
+                        <p class="disclaimer-small">Только для мотивации. Не означает пригодности.</p>
+                    </div>
+                    <div class="stats-box">
+                        <h4>Текущее состояние:</h4>
+                        <ul>
+                            <li>💰 Доход: <span id="stat-income">0</span></li>
+                            <li>⭐ Репутация: <span id="stat-reputation">0</span></li>
+                            <li>⏱ Время: <span id="stat-time">0</span> ч</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="sim-main">
+                    <div id="situation-box" class="situation-box">
+                        <!-- Содержимое генерируется через JS -->
+                    </div>
+
+                    <div id="outcome-box" class="outcome-box hidden">
+                        <!-- Содержимое генерируется через JS -->
+                    </div>
+
+                    <div id="reflection-box" class="reflection-box hidden">
+                        <h4>💭 Self-Reflection (Рефлексия)</h4>
+                        <p id="reflection-question"></p>
+                        <textarea id="reflection-text" rows="3" placeholder="Ваш ответ..."></textarea>
+                        <p class="disclaimer-small">Ответьте на вопрос рефлексии, чтобы завершить эпизод.</p>
+                        <button class="btn btn-primary" onclick="completeEpisode()">Завершить эпизод</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Экран 3: Портфолио -->
+        <section id="portfolio" class="screen">
+            <div class="header-actions">
+                <button class="btn btn-outline" onclick="startGame()">← Прожить заново</button>
+            </div>
+            <h2>💭 Моё портфолио жизней</h2>
+            <div class="portfolio-grid">
+                <div class="portfolio-card lived">
+                    <h4>CUKIER NIK</h4>
+                    <p>Статус: Прожита</p>
+                    <p>💭 Рефлексия завершена</p>
+                    <p class="score-summary">Итоговый Game Score: <strong id="final-score">0</strong></p>
+                </div>
+                <div class="portfolio-card in-progress">
+                    <h4>HEALTH-01</h4>
+                    <p>Статус: В процессе</p>
+                    <p>Эпизод 3/7</p>
+                </div>
+                <div class="portfolio-card available">
+                    <h4>BEAUTY-01</h4>
+                    <p>Статус: Доступна</p>
+                    <button class="btn btn-outline btn-sm">Начать жизнь</button>
+                </div>
+            </div>
+            <div class="navigator-invite">
+                <p>Готовы осмыслить портфолио с консультантом? <strong>Career Navigator (Level 2)</strong>.</p>
+                <p class="disclaimer-small">Для подростков 14-17: с участием родителя/представителя, по вашему согласию.</p>
+                <button class="btn btn-primary">Запросить консультацию</button>
+            </div>
+        </section>
+
+        <!-- Экран 4: Restart (CR-08) -->
+        <section id="restart" class="screen">
+            <div class="header-actions">
+                <button class="btn btn-outline" onclick="showSection('landing')">← На главную</button>
+            </div>
+            <div class="status-banner">
+                ⚠ Сценарная спецификация на примере Анны. Не реализованный сервис.
+            </div>
+            <div class="restart-layout">
+                <div class="profile-col">
+                    <h3>💭 PCP-профиль</h3>
+                    <div class="profile-section">
+                        <strong>Опыт:</strong> 10 лет административной работы
+                    </div>
+                    <div class="profile-section">
+                        <strong>Навыки:</strong> Делопроизводство, 1С, Коммуникация
+                    </div>
+                    <div class="profile-section">
+                        <strong>Условия:</strong> Обучение до 6 мес.
+                    </div>
+                </div>
+                
+                <div class="matching-col">
+                    <h3>Альтернативы</h3>
+                    <div class="alt-card">
+                        <h4>A: Администратор в клинике</h4>
+                        <p>Ресурсное соответствие: Высокое</p>
+                        <p>Достижимость: Высокая</p>
+                    </div>
+                    <div class="alt-card">
+                        <h4>B: Специалист по кадрам</h4>
+                        <p>Привлекательность: Высокая</p>
+                        <p>Достижимость: Средняя</p>
+                    </div>
+                    <div class="alt-card zero">
+                        <h4>0: Сохранить текущую деятельность</h4>
+                        <p><strong>Равноправный и валидный выбор.</strong></p>
+                    </div>
+                </div>
+
+                <div class="plan-col">
+                    <h3>📊 План перехода</h3>
+                    <div class="plan-route main">
+                        <h4>Основной маршрут (A)</h4>
+                        <ul class="checkpoints">
+                            <li>✓ Курс мед. терминологии</li>
+                            <li>○ Стажировка</li>
+                        </ul>
+                    </div>
+                    <div class="plan-route backup">
+                        <h4>Резервный маршрут (B)</h4>
+                        <ul class="checkpoints">
+                            <li>○ Курс кадрового делопроизводства</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Экран 5: Trust -->
+        <section id="trust" class="screen">
+            <div class="header-actions">
+                <button class="btn btn-outline" onclick="showSection('landing')">← На главную</button>
+            </div>
+            <h2>Принципы доверия и приватность</h2>
+            <div class="trust-grid">
+                <div class="trust-card">
+                    <h3>Автономия</h3>
+                    <p>Ни работодатель, ни школа, ни публичный заказчик не могут купить повышение позиции профессии в вашей рекомендации. Партнёрский контент обозначается прозрачно.</p>
+                </div>
+                <div class="trust-card">
+                    <h3>Разграничение данных</h3>
+                    <p>Персональные, консультационные и институциональные представления данных разграничены. Доступ определяется целью обработки и правовым основанием, а не фактом оплаты.</p>
+                </div>
+                <div class="trust-card">
+                    <h3>Защита несовершеннолетних</h3>
+                    <p>Возрастно-уместные интерфейсы; полномочия родителей пересматриваются при изменении статуса пользователя.</p>
+                </div>
+            </div>
+            <div class="legal-note">
+                <p>Игровые результаты и психологические сведения не являются основанием отказа в трудоустройстве, обучении, финансировании или публичной помощи.</p>
+                <p>До пилота проводится отдельная оценка применимости GDPR, AI Act и иных требований, включая оценку рисков.</p>
+            </div>
+        </section>
+    </main>
+
+    <script>
+        // --- Игровые данные (JSON-моки) ---
+        const episodes = [
+            {
+                id: 1,
+                title: "Первый день",
+                situation: "Вам поручили подготовить базовую партию круассанов.",
+                options: [
+                    { id: "a", label: "Строго по рецепту", effect: { income: 0, rep: 5, time: 30, text: "Сделано четко по стандарту. Наставник оценил точность." } },
+                    { id: "b", label: "Спросить наставника", effect: { income: 0, rep: 8, time: 40, text: "Наставник подсказал нюансы, что укрепило вашу репутацию в бригаде." } },
+                    { id: "c", label: "Попробовать свой вариант", effect: { income: 0, rep: -5, time: 60, text: "Эксперимент не удался с первого раза, партию пришлось переделывать." } }
+                ],
+                reflection: "Что вам было важнее — сделать быстро или сделать правильно?"
+            },
+            {
+                id: 2,
+                title: "Смена в выходной",
+                situation: "Коллега просит подменить его в выходной день. У вас были планы на учебу.",
+                options: [
+                    { id: "a", label: "Согласиться и выйти", effect: { income: 50, rep: 10, time: 80, text: "Вы вышли, заработали деньги и помогли коллеге, но потратили время на учебу." } },
+                    { id: "b", label: "Отказать", effect: { income: 0, rep: -5, time: 0, text: "Вы отказали. Коллега обиделся, но вы сохранили время для учебы." } },
+                    { id: "c", label: "Предложить компромисс", effect: { income: 25, rep: 5, time: 40, text: "Вы вышли на полдня. Все остались довольны." } }
+                ],
+                reflection: "Где для вас граница между помощью коллеге и личными границами?"
+            },
+            {
+                id: 3,
+                title: "Нестандартный заказ",
+                situation: "Клиент просит торт вне стандарта (с необычным декором), который займет много времени.",
+                options: [
+                    { id: "a", label: "Согласиться", effect: { income: 100, rep: 5, time: 120, text: "Вы потратили много времени, но получили хорошие деньги." } },
+                    { id: "b", label: "Предложить альтернативу", effect: { income: 50, rep: 10, time: 60, text: "Вы предложили готовый вариант из каталога. Быстро и клиент доволен." } },
+                    { id: "c", label: "Отказать", effect: { income: 0, rep: -10, time: 0, text: "Клиент ушел недовольным. Репутация немного пострадала." } }
+                ],
+                reflection: "Что для вас важнее — стандарт или клиент?"
+            }
+        ];
+
+        // --- Состояние игры ---
+        let currentEpisodeIndex = 0;
+        let state = { score: 0, income: 0, rep: 0, time: 0 };
+        let currentOutcome = null;
+
+        // --- Функции ---
+        function showSection(id) {
+            document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+            document.getElementById(id).classList.add('active');
+            window.scrollTo(0,0);
+        }
+
+        function updateStats() {
+            document.getElementById('game-score').innerText = state.score;
+            document.getElementById('stat-income').innerText = state.income;
+            document.getElementById('stat-reputation').innerText = state.rep;
+            document.getElementById('stat-time').innerText = state.time;
+        }
+
+        function startGame() {
+            currentEpisodeIndex = 0;
+            state = { score: 0, income: 0, rep: 0, time: 0 };
+            updateStats();
+            renderEpisode();
+            showSection('start');
+        }
+
+        function renderEpisode() {
+            const ep = episodes[currentEpisodeIndex];
+            document.getElementById('episode-indicator').innerText = `Эпизод ${currentEpisodeIndex + 1}/${episodes.length}`;
+            
+            // Сброс UI
+            document.getElementById('outcome-box').classList.add('hidden');
+            document.getElementById('reflection-box').classList.add('hidden');
+            document.getElementById('reflection-text').value = '';
+
+            // Рендер ситуации
+            let html = `<h3>СИТУАЦИЯ</h3><p>${ep.situation}</p><div class="options">`;
+            ep.options.forEach(opt => {
+                html += `<label><input type="radio" name="ep_choice" value="${opt.id}"> ${opt.label}</label>`;
+            });
+            html += `</div><button class="btn btn-primary" onclick="checkConditions()">Проверить условия</button>`;
+            document.getElementById('situation-box').innerHTML = html;
+        }
+
+        function checkConditions() {
+            const selected = document.querySelector('input[name="ep_choice"]:checked');
+            if (!selected) {
+                alert('Пожалуйста, выберите вариант действия.');
+                return;
+            }
+            
+            const ep = episodes[currentEpisodeIndex];
+            const chosenOption = ep.options.find(o => o.id === selected.value);
+            currentOutcome = chosenOption.effect;
+
+            // Обновляем состояние
+            state.income += currentOutcome.income;
+            state.rep += currentOutcome.rep;
+            state.time += currentOutcome.time;
+            state.score += 50; // Даем баллы просто за прохождение шага
+            updateStats();
+
+            // Рендер последствий
+            const outcomeBox = document.getElementById('outcome-box');
+            outcomeBox.innerHTML = `
+                <h4>📊 Life Outcome (Смоделированные последствия)</h4>
+                <p><strong>Результат:</strong> ${currentOutcome.text}</p>
+                <p>Доход: ${currentOutcome.income > 0 ? '+' : ''}${currentOutcome.income} | Репутация: ${currentOutcome.rep > 0 ? '+' : ''}${currentOutcome.rep} | Время: +${currentOutcome.time}ч</p>
+                <details>
+                    <summary>Раскрыть допущения модели</summary>
+                    <ul class="assumptions">
+                        <li>Сценарий проверен экспертом-методистом</li>
+                        <li>Рыночные условия симулированы на основе исторических данных</li>
+                    </ul>
+                </details>
+                <p class="disclaimer">⚠ Смоделированный результат. Не является оценкой пригодности.</p>
+            `;
+            outcomeBox.classList.remove('hidden');
+
+            // Рендер рефлексии
+            document.getElementById('reflection-question').innerText = ep.reflection;
+            document.getElementById('reflection-box').classList.remove('hidden');
+        }
+
+        function completeEpisode() {
+            const text = document.getElementById('reflection-text').value;
+            if (!text.trim()) {
+                alert('Пожалуйста, ответьте на вопрос рефлексии. Осмысление — часть метода.');
+                return;
+            }
+
+            currentEpisodeIndex++;
+            
+            if (currentEpisodeIndex < episodes.length) {
+                // Следующий эпизод
+                renderEpisode();
+            } else {
+                // Конец игры
+                document.getElementById('final-score').innerText = state.score;
+                showSection('portfolio');
+            }
+        }
+    </script>
+</body>
+</html>
